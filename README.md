@@ -35,15 +35,28 @@ CSVs in the data directory.
 ```sh
 python -B -m unittest
 python -B historical.py --output historical.json
-python -B replay.py --study development --output development.json
-python -B replay.py --study adaptive --output adaptive.json
+python -B replay.py --output results.json
+python -B supplement.py candidates
+python -B supplement.py lengths --output lengths.json
+python -B transfer_diagnostics.py --output intervals.json
 ```
 
-The two released files contain 500 development pairs and 9,000 archive
-pairs. The latter come from 3,000 questions. As a quick check, in
-`adaptive.json` under adaptive / measures / em / macro, the calibrated
-four-class and three-class policies at 50% give 2,754 and 2,757 hits.
-The paired interval spans zero. The release omits incomplete experiments.
+The four analysis files contain 15,900 pairs. The following comparisons
+use 50% retrieval. The intervals use paired resampling with reranking,
+in percentage points for the four-class policy minus the three-class policy.
+
+| Analysis | Pairs | Four hits | Three hits | 95% interval |
+|---|---:|---:|---:|---:|
+| Qwen development, proxy | 500 | 184 | 184 | Development only |
+| Qwen PopQA, token | 3,200 | 472 | 472 | [−0.0625, 0.1250] |
+| SmolLM2 PopQA, token | 3,200 | 548 | 545 | [−0.1563, 0.2500] |
+| Adaptive-RAG, exact | 9,000 | 2,754 | 2,757 | [−0.2444, 0.2000] |
+
+Both PopQA rows share 3,200 questions, while the archive has 3,000
+questions shared by three generators. Quotas are per dataset and model.
+See the [PopQA results](RESULTS.md), [generation details](GENERATION.md)
+and [cohort reconstruction](COHORT.md). The PopQA diagnostic intervals for
+other controls and the gain decomposition were added after the main results.
 
 The [historical threshold analysis](HISTORICAL.md) reproduces selection
 and stratified intervals from the development CSV. These intervals hold
@@ -70,8 +83,9 @@ Python 3.11+ and the same upstream inputs as the archive reconstruction.
 The measures concern benchmark responses and do not establish factual
 correctness. The archived comparison concerns the two released answer
 pipelines, including their prompts. No human rating or endorsement is implied.
-This repository is an evolving research artifact. The initial commit contains
-the analysis plans only.
+The initial commit contains the analysis plans only. Reproduction of the
+two PopQA comparisons starts from exported scores and decisions. The
+separate archive refit starts from upstream answers.
 
 Third-party texts, model weights and benchmark answer keys remain with their
 respective providers. See the plans for pinned upstream sources.
