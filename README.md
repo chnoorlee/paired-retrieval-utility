@@ -13,12 +13,33 @@ same. The question, budget and available inputs are matched across controllers.
 - [Analysis of published Adaptive-RAG answers](plans/adaptive.md) uses
   newly fitted controllers and archived predictions from three generators.
   It evaluates normalized exact match on six datasets.
+- [Cross-family replication](plans/replication.md) repeats the PopQA
+  comparison with a separate SmolLM2 fit. The plan is a local record
+  published here after generation, before external scoring.
 
 The plans were drafted locally. Their relative file references describe the
 research workspace. The first public commit was made during PopQA generation,
 after the Qwen development comparisons and archive feature extraction, before
 opening the new evaluation scores. It is a version record, not a prospective
 registration. Development results were known when designing the studies.
+
+## Replay
+
+The [data dictionary](DATA.md) describes the CSVs, upstream sources,
+metrics and JSON fields. Use Python 3.10+ and NumPy 1.22+ from this
+directory. The reference replay used Python 3.14.3 and NumPy 2.4.4.
+
+```sh
+python -B -m unittest test_replay
+python -B replay.py --study development --output development.json
+python -B replay.py --study adaptive --output adaptive.json
+```
+
+The two released files contain 500 development pairs and 9,000 archive
+pairs. The latter come from 3,000 questions. As a quick check, in
+`adaptive.json` under adaptive / measures / em / macro, the calibrated
+four-class and three-class policies at 50% give 2,754 and 2,757 hits.
+The paired interval spans zero. The release omits incomplete experiments.
 
 ## Scope
 
