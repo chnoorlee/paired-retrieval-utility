@@ -33,7 +33,7 @@ Choose new output paths. Omitting the study option replays all recognized
 CSVs in the data directory.
 
 ```sh
-python -B -m unittest test_replay test_historical
+python -B -m unittest
 python -B historical.py --output historical.json
 python -B replay.py --study development --output development.json
 python -B replay.py --study adaptive --output adaptive.json
@@ -56,6 +56,9 @@ uses additional dependencies and requires the pinned source archives.
 
 The [exploratory diagnostics](DIAGNOSTICS.md) extend the archive comparison
 to other baselines and include commands to reproduce both figures.
+The [decision comparison](SWITCHES.md) traces which disagreements between
+the fitted classifiers persist after replacing the combined neutral
+logit with its tangent.
 
 ## Scope
 
