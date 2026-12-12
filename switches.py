@@ -17,15 +17,18 @@ def count(mask):
     return int(np.count_nonzero(mask))
 
 
-def summarize(cell):
+def summarize(cell, policies=POLICIES):
     """Count agreements and each uniquely different policy within one cell."""
+    if len(policies) != 3 or len(set(policies)) != 3 or "agree" in policies:
+        raise ValueError("Expected three distinct policy names")
     base, rag = cell.base[:, EM], cell.rag[:, EM]
     masks = cell.masks()
-    action = {p: masks[f"{p}_50"] for p in POLICIES}
+    action = {p: masks[f"{p}_50"] for p in policies}
     if any(2 * count(a) != cell.n for a in action.values()):
         raise ValueError("Each policy must select half the cell")
-    majority = np.sum(list(action.values()), axis=0) >= 2
-    unanimous = (action["four"] == action["tangent"]) & (action["four"] == action["three"])
+    votes = np.sum(list(action.values()), axis=0)
+    majority = votes >= 2
+    unanimous = (votes == 0) | (votes == 3)
     changed = base != rag
     hits = {p: np.where(a, rag, base) for p, a in action.items()}
     categories = {"agree": dict(n=count(unanimous), nonzero=count(unanimous & changed))}
@@ -43,7 +46,7 @@ def summarize(cell):
         raise ValueError("Incomplete action partition")
 
     pairs = {}
-    for left, right in combinations(POLICIES, 2):
+    for left, right in combinations(policies, 2):
         a, b = categories[left], categories[right]
         wins = a["wins"] + b["losses"]
         losses = a["losses"] + b["wins"]
@@ -59,9 +62,9 @@ def summarize(cell):
                 hits={p: int(h.sum()) for p, h in hits.items()}, pairs=pairs)
 
 
-def analyze(cells):
+def analyze(cells, policies=POLICIES):
     """Sum integer counts without pooling rankings across tasks or generators."""
-    reports = {key: summarize(cell) for key, cell in cells.items()}
+    reports = {key: summarize(cell, policies) for key, cell in cells.items()}
     datasets = list(dict.fromkeys(ds for ds, _ in cells))
     models = sorted({m for _, m in cells})
     return dict(

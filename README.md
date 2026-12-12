@@ -48,6 +48,8 @@ The paired interval spans zero. The release omits incomplete experiments.
 The [historical threshold analysis](HISTORICAL.md) reproduces selection
 and stratified intervals from the development CSV. These intervals hold
 the selected decisions fixed on the very data used to choose them.
+The [source-answer diagnostic](CANDIDATES.md) evaluates the scoring
+model on HaluEval's original correct and incorrect answer candidates.
 
 To rebuild the archive analysis from upstream material, follow the
 [offline refit instructions](REFIT.md). They cover text encoding, label
@@ -59,6 +61,9 @@ to other baselines and include commands to reproduce both figures.
 The [decision comparison](SWITCHES.md) traces which disagreements between
 the fitted classifiers persist after replacing the combined neutral
 logit with its tangent.
+The [tied model](TIED.md) examines what changes when both neutral labels
+receive equal weight on each unchanged pair. This additional refit uses
+Python 3.11+ and the same upstream inputs as the archive reconstruction.
 
 ## Scope
 
