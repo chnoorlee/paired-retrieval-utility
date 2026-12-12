@@ -3,7 +3,8 @@
 When should a question answering system replace a direct answer with a
 retrieval-augmented answer? This repository studies whether a controller
 benefits from distinguishing two ways the measured outcome can stay the
-same. The question, budget and available inputs are matched across controllers.
+same. The four-class and three-class comparison matches questions,
+retrieval counts and available inputs.
 
 ## Analysis plans
 
@@ -45,6 +46,9 @@ To rebuild the archive analysis from upstream material, follow the
 [offline refit instructions](REFIT.md). They cover text encoding, label
 calculation, controller fitting and comparison with the CSV. This route
 uses additional dependencies and requires the pinned source archives.
+
+The [exploratory diagnostics](DIAGNOSTICS.md) extend the archive comparison
+to other baselines and include commands to reproduce both figures.
 
 ## Scope
 
