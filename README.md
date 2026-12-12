@@ -41,6 +41,11 @@ pairs. The latter come from 3,000 questions. As a quick check, in
 four-class and three-class policies at 50% give 2,754 and 2,757 hits.
 The paired interval spans zero. The release omits incomplete experiments.
 
+To rebuild the archive analysis from upstream material, follow the
+[offline refit instructions](REFIT.md). They cover text encoding, label
+calculation, controller fitting and comparison with the CSV. This route
+uses additional dependencies and requires the pinned source archives.
+
 ## Scope
 
 The measures concern benchmark responses and do not establish factual

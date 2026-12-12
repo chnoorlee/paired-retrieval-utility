@@ -1,6 +1,6 @@
 """Replay ranked retrieval from paired binary outcomes and policy scores.
 
-Run `python replay.py --output results.json` (Python 3.10+, NumPy 1.22+).
+Run `python replay.py --study adaptive --output results.json` (Python 3.10+, NumPy 1.22+).
 The CSV row order defines the mapping from bootstrap draws to question IDs.
 A larger score gets priority, with increasing tie digest as the second key.
 All *_pct and *_pp fields use a 0--100 scale. In summaries, counts are
