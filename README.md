@@ -29,9 +29,12 @@ registration. Development results were known when designing the studies.
 The [data dictionary](DATA.md) describes the CSVs, upstream sources,
 metrics and JSON fields. Use Python 3.10+ and NumPy 1.22+ from this
 directory. The reference replay used Python 3.14.3 and NumPy 2.4.4.
+Choose new output paths. Omitting the study option replays all recognized
+CSVs in the data directory.
 
 ```sh
-python -B -m unittest test_replay
+python -B -m unittest test_replay test_historical
+python -B historical.py --output historical.json
 python -B replay.py --study development --output development.json
 python -B replay.py --study adaptive --output adaptive.json
 ```
@@ -41,6 +44,10 @@ pairs. The latter come from 3,000 questions. As a quick check, in
 `adaptive.json` under adaptive / measures / em / macro, the calibrated
 four-class and three-class policies at 50% give 2,754 and 2,757 hits.
 The paired interval spans zero. The release omits incomplete experiments.
+
+The [historical threshold analysis](HISTORICAL.md) reproduces selection
+and stratified intervals from the development CSV. These intervals hold
+the selected decisions fixed on the very data used to choose them.
 
 To rebuild the archive analysis from upstream material, follow the
 [offline refit instructions](REFIT.md). They cover text encoding, label

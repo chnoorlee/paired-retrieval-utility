@@ -2,6 +2,7 @@
 
 import csv
 from itertools import combinations
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -30,7 +31,7 @@ def examples(n=8):
     ]
 
 
-def expanded(rows, draws):
+def expanded(rows, draws, metrics=METRICS):
     """Slow reference using a separate entry for each copy of each question."""
     n = len(rows)
     k = n // 2
@@ -39,13 +40,13 @@ def expanded(rows, draws):
         for p in ("four", "three")
     }
     fixed = {p: set(sorted(range(n), key=key.__getitem__)[:k]) for p, key in keys.items()}
-    out = np.zeros((len(draws), len(METRICS), 2), dtype=int)
+    out = np.zeros((len(draws), len(metrics), 2), dtype=int)
     for j, draw in enumerate(draws):
         for p, sign in (("four", 1), ("three", -1)):
             for pos, i in enumerate(sorted(draw, key=keys[p].__getitem__)):
                 for mode, chosen in enumerate((pos < k, i in fixed[p])):
                     branch = "rag_" if chosen else "base_"
-                    for col, metric in enumerate(METRICS):
+                    for col, metric in enumerate(metrics):
                         out[j, col, mode] += sign * int(rows[i][branch + metric])
     return out
 
@@ -133,6 +134,87 @@ class NumericTests(unittest.TestCase):
         self.assertEqual(total["policies"]["direct"]["hit_pct"], 50)
         self.assertEqual(total["policies"]["three_25"]["k"], 4)
         self.assertEqual(total["policies"]["three_25"]["net_pp"], 0)
+
+
+class ReplicationTests(unittest.TestCase):
+    def setUp(self):
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.path = Path(folder.name) / "replication.csv"
+
+    def write(self, n, **overrides):
+        rows = []
+        for i, row in enumerate(examples(n)):
+            del row["score_tangent"]
+            row.update(dataset="popqa", model="smollm2-1.7b",
+                       base_verbatim=row.pop("base_em"), rag_verbatim=row.pop("rag_em"),
+                       base_exact=str(int(i % 7 == 0)), rag_exact=str(int(i % 11 == 0)))
+            row.update(overrides)
+            rows.append(row)
+        with self.path.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
+            writer.writeheader()
+            writer.writerows(rows)
+        return rows
+
+    def test_full_size_and_shared_draws(self):
+        rows = self.write(3200)
+        cells = replay.read_study(self.path, "replication")
+        self.assertEqual(set(cells), {("popqa", "smollm2-1.7b")})
+        result = replay.analyze(cells, "replication", iterations=67)["measures"]
+        metrics = ("token", "verbatim", "exact")
+        self.assertEqual(tuple(result), metrics)
+        rng = np.random.Generator(np.random.PCG64(20261212))
+        draws = [rng.integers(3200, size=3200) for _ in range(67)]
+        reference = expanded(rows, draws, metrics)
+        for i, metric in enumerate(metrics):
+            report = result[metric]["macro"]
+            self.assertNotIn("tangent", report)
+            self.assertEqual(set(report["policies"]), {"direct", "always"} |
+                             {f"{p}_{q}" for p in ("three", "four") for q in (25, 50, 75)})
+            self.assertEqual(report["paired"]["seed"], 20261212)
+            for pct in (25, 50, 75):
+                for name in ("four", "three"):
+                    self.assertEqual(report["policies"][f"{name}_{pct}"]["k"], 32 * pct)
+            for j, mode in enumerate(("rerank", "fixed")):
+                values = 100.0 * reference[:, i, j] / 3200
+                observed = report["paired"][mode]
+                np.testing.assert_allclose(observed["interval"], np.percentile(values, [2.5, 97.5]))
+                self.assertAlmostEqual(observed["mean"], values.mean())
+
+    def test_reject_other_study_conventions(self):
+        for override, reason in (({"score_tangent": "0"}, "columns"),
+                                 ({"transport": "1"}, "columns"),
+                                 ({"model": "qwen2.5-3b"}, "SmolLM2"),
+                                 ({}, "row count")):
+            with self.subTest(override=override), self.assertRaisesRegex(ValueError, reason):
+                self.write(8, **override)
+                replay.read_study(self.path, "replication")
+
+    def test_default_uses_only_available_studies(self):
+        self.write(8)
+        dest = self.path.with_suffix(".json")
+        argv = ["replay.py", "--data-dir", str(self.path.parent), "--output", str(dest)]
+        with patch("sys.argv", argv), patch.dict(replay.SIZES, {"replication": {"popqa": 8}}):
+            replay.main()
+        result = json.loads(dest.read_text(encoding="utf-8"))
+        self.assertEqual(set(result), {"replication"})
+        self.assertEqual(result["replication"]["measures"]["token"]["macro"]["paired"]
+                         ["iterations"], 10_000)
+        with patch("sys.argv", argv), self.assertRaises(FileExistsError):
+            replay.main()
+        self.assertEqual(result, json.loads(dest.read_text(encoding="utf-8")))
+
+    def test_shared_question_order(self):
+        self.write(8)
+        other = self.path.parent / "popqa.csv"
+        lines = self.path.read_text(encoding="utf-8").splitlines(keepends=True)
+        other.write_text("".join(lines), encoding="utf-8")
+        replay.check_shared_order(self.path.parent)
+        lines[1], lines[2] = lines[2], lines[1]
+        other.write_text("".join(lines), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "order"):
+            replay.check_shared_order(self.path.parent)
 
 
 class CsvTests(unittest.TestCase):

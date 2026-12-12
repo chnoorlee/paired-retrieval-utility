@@ -23,20 +23,23 @@ SIZES = {
     "development": {"truthfulqa": 100, "halueval": 400},
     "popqa": {"popqa": 3200},
     "adaptive": dict.fromkeys(ADAPTIVE, 500),
+    "replication": {"popqa": 3200},
 }
 METRICS = {
     "development": ("proxy",),
     "popqa": ("token", "verbatim", "exact"),
     "adaptive": ("em", "token"),
+    "replication": ("token", "verbatim", "exact"),
 }
-SEEDS = {"popqa": 20261212, "adaptive": 20261213}
+SEEDS = {"popqa": 20261212, "adaptive": 20261213, "replication": 20261212}
 BUDGETS = (25, 50, 75)
 DIGEST = re.compile(r"[0-9a-f]{64}")
 SHARED = {"four", "three", "tangent", "marginals", "ridge", "error", "benefit",
           "avoid_harm", "uncalibrated_four", "uncalibrated_three"}
 POLICIES = {"development": SHARED,
             "popqa": SHARED | {"low_popularity", "surprisal"},
-            "adaptive": SHARED | {"length", "question_only"}}
+            "adaptive": SHARED | {"length", "question_only"},
+            "replication": {"four", "three"}}
 
 
 @dataclass
@@ -93,7 +96,7 @@ def read_study(path, study):
         fields = reader.fieldnames or []
         required = {"dataset", "model", "id", "tie"}
         required.update("score_" + key for key in POLICIES[study])
-        if study != "adaptive":
+        if study in {"development", "popqa"}:
             required.add("transport")
         for metric in METRICS[study]:
             required.update((f"base_{metric}", f"rag_{metric}"))
@@ -112,6 +115,9 @@ def read_study(path, study):
     if study == "adaptive":
         if models != ["flan_t5_xl", "flan_t5_xxl", "gpt"]:
             raise ValueError("Expected the three archive generators")
+    elif study == "replication":
+        if models != ["smollm2-1.7b"]:
+            raise ValueError("Expected the SmolLM2 generator")
     elif models != ["qwen2.5-3b"]:
         raise ValueError("Expected the Qwen generator")
     if set(groups) != {(ds, model) for ds in sizes for model in models}:
@@ -174,15 +180,17 @@ def summarize(base, rag, masks):
             }
         return result
 
-    return dict(
+    report = dict(
         n=n,
         base_hits=start,
         possible_up=b,
         possible_down=h,
         policies=policies,
         comparison=paired("three"),
-        tangent=paired("tangent"),
     )
+    if "tangent_50" in masks:
+        report["tangent"] = paired("tangent")
+    return report
 
 
 def aggregate(reports):
@@ -285,20 +293,41 @@ def analyze(cells, study, iterations=10_000):
     return {"measures": measures}
 
 
+def check_shared_order(directory):
+    def keys(study):
+        with (directory / f"{study}.csv").open(encoding="utf-8-sig", newline="") as stream:
+            return [(row["id"], row["tie"]) for row in csv.DictReader(stream)]
+
+    if keys("popqa") != keys("replication"):
+        raise ValueError("PopQA files must use identical question and tie order")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Replay paired retrieval decisions and intervals.")
-    parser.add_argument("--study", choices=tuple(SIZES), help="Default is all studies.")
+    parser.add_argument("--study", choices=tuple(SIZES),
+                        help="Default is all recognized study CSVs present in the data directory.")
     parser.add_argument("--data-dir", type=Path, default=Path(__file__).resolve().parent / "data")
     parser.add_argument("--output", type=Path, required=True, help="Output JSON path.")
     args = parser.parse_args()
     if args.output.suffix.lower() != ".json":
         parser.error("--output must be a .json file")
+    if args.output.exists():
+        raise FileExistsError(args.output)
+    studies = [args.study] if args.study else [
+        name for name in SIZES if (args.data_dir / f"{name}.csv").is_file()
+    ]
+    if not studies:
+        parser.error("No recognized study CSVs in the data directory")
+    if {"popqa", "replication"}.issubset(studies):
+        check_shared_order(args.data_dir)
     results = {}
-    for study in ([args.study] if args.study else SIZES):
+    for study in studies:
         cells = read_study(args.data_dir / f"{study}.csv", study)
         results[study] = analyze(cells, study)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(results, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    payload = json.dumps(results, indent=2, allow_nan=False) + "\n"
+    with args.output.open("x", encoding="utf-8") as stream:
+        stream.write(payload)
 
 
 if __name__ == "__main__":
