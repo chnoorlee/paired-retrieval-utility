@@ -1,0 +1,1496 @@
+[
+  {
+    "task": "nq",
+    "model": "flan_t5_xl",
+    "split": true,
+    "C": 0.001,
+    "chosen": 3,
+    "validation_gain": [
+      [
+        0,
+        3,
+        6,
+        7,
+        10,
+        11
+      ],
+      [
+        0,
+        2,
+        4,
+        6,
+        9,
+        10
+      ]
+    ],
+    "fixed": [
+      138,
+      136
+    ],
+    "different": 22,
+    "selected_hits": 138,
+    "calls": [
+      250,
+      250
+    ],
+    "flexible": [
+      138,
+      136
+    ]
+  },
+  {
+    "task": "squad",
+    "model": "flan_t5_xl",
+    "split": true,
+    "C": 0.001,
+    "chosen": 3,
+    "validation_gain": [
+      [
+        0,
+        1,
+        3,
+        4,
+        7,
+        8
+      ],
+      [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8
+      ]
+    ],
+    "fixed": [
+      92,
+      96
+    ],
+    "different": 20,
+    "selected_hits": 92,
+    "calls": [
+      250,
+      250
+    ],
+    "flexible": [
+      92,
+      96
+    ]
+  },
+  {
+    "task": "trivia",
+    "model": "flan_t5_xl",
+    "split": true,
+    "C": 0.001,
+    "chosen": 3,
+    "validation_gain": [
+      [
+        0,
+        2,
+        4,
+        5,
+        6,
+        10
+      ],
+      [
+        0,
+        1,
+        4,
+        5,
+        6,
+        9
+      ]
+    ],
+    "fixed": [
+      212,
+      212
+    ],
+    "different": 22,
+    "selected_hits": 212,
+    "calls": [
+      250,
+      250
+    ],
+    "flexible": [
+      212,
+      212
+    ]
+  },
+  {
+    "task": "2wikimultihopqa",
+    "model": "flan_t5_xl",
+    "split": true,
+    "C": 0.001,
+    "chosen": 3,
+    "validation_gain": [
+      [
+        0,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        0,
+        0,
+        0
+      ]
+    ],
+    "fixed": [
+      168,
+      171
+    ],
+    "different": 28,
+    "selected_hits": 168,
+    "calls": [
+      100,
+      100
+    ],
+    "flexible": [
+      143,
+      145
+    ]
+  },
+  {
+    "task": "hotpotqa",
+    "model": "flan_t5_xl",
+    "split": true,
+    "C": 0.001,
+    "chosen": 4,
+    "validation_gain": [
+      [
+        0,
+        0,
+        2,
+        2,
+        5,
+        6
+      ],
+      [
+        0,
+        1,
+        1,
+        2,
+        6,
+        7
+      ]
+    ],
+    "fixed": [
+      130,
+      126
+    ],
+    "different": 28,
+    "selected_hits": 126,
+    "calls": [
+      250,
+      250
+    ],
+    "flexible": [
+      130,
+      126
+    ]
+  },
+  {
+    "task": "musique",
+    "model": "flan_t5_xl",
+    "split": true,
+    "C": 0.001,
+    "chosen": 4,
+    "validation_gain": [
+      [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        1,
+        2
+      ]
+    ],
+    "fixed": [
+      55,
+      54
+    ],
+    "different": 22,
+    "selected_hits": 54,
+    "calls": [
+      100,
+      250
+    ],
+    "flexible": [
+      37,
+      54
+    ]
+  },
+  {
+    "task": "nq",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.0001,
+    "fixed": [
+      135,
+      136
+    ],
+    "different": 32
+  },
+  {
+    "task": "squad",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.0001,
+    "fixed": [
+      88,
+      87
+    ],
+    "different": 40
+  },
+  {
+    "task": "trivia",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.0001,
+    "fixed": [
+      208,
+      209
+    ],
+    "different": 26
+  },
+  {
+    "task": "2wikimultihopqa",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.0001,
+    "fixed": [
+      172,
+      173
+    ],
+    "different": 52
+  },
+  {
+    "task": "hotpotqa",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.0001,
+    "fixed": [
+      130,
+      130
+    ],
+    "different": 52
+  },
+  {
+    "task": "musique",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.0001,
+    "fixed": [
+      54,
+      54
+    ],
+    "different": 34
+  },
+  {
+    "task": "nq",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.001,
+    "fixed": [
+      138,
+      136
+    ],
+    "different": 22
+  },
+  {
+    "task": "squad",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.001,
+    "fixed": [
+      92,
+      97
+    ],
+    "different": 22
+  },
+  {
+    "task": "trivia",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.001,
+    "fixed": [
+      212,
+      212
+    ],
+    "different": 22
+  },
+  {
+    "task": "2wikimultihopqa",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.001,
+    "fixed": [
+      168,
+      171
+    ],
+    "different": 30
+  },
+  {
+    "task": "hotpotqa",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.001,
+    "fixed": [
+      131,
+      126
+    ],
+    "different": 28
+  },
+  {
+    "task": "musique",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.001,
+    "fixed": [
+      55,
+      54
+    ],
+    "different": 22
+  },
+  {
+    "task": "nq",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.01,
+    "fixed": [
+      138,
+      140
+    ],
+    "different": 18
+  },
+  {
+    "task": "squad",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.01,
+    "fixed": [
+      88,
+      90
+    ],
+    "different": 28
+  },
+  {
+    "task": "trivia",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.01,
+    "fixed": [
+      215,
+      214
+    ],
+    "different": 24
+  },
+  {
+    "task": "2wikimultihopqa",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.01,
+    "fixed": [
+      161,
+      163
+    ],
+    "different": 16
+  },
+  {
+    "task": "hotpotqa",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.01,
+    "fixed": [
+      135,
+      133
+    ],
+    "different": 24
+  },
+  {
+    "task": "musique",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.01,
+    "fixed": [
+      55,
+      54
+    ],
+    "different": 20
+  },
+  {
+    "task": "nq",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.1,
+    "fixed": [
+      141,
+      139
+    ],
+    "different": 30
+  },
+  {
+    "task": "squad",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.1,
+    "fixed": [
+      94,
+      92
+    ],
+    "different": 30
+  },
+  {
+    "task": "trivia",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.1,
+    "fixed": [
+      211,
+      208
+    ],
+    "different": 34
+  },
+  {
+    "task": "2wikimultihopqa",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.1,
+    "fixed": [
+      160,
+      164
+    ],
+    "different": 36
+  },
+  {
+    "task": "hotpotqa",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.1,
+    "fixed": [
+      140,
+      135
+    ],
+    "different": 28
+  },
+  {
+    "task": "musique",
+    "model": "flan_t5_xl",
+    "split": false,
+    "C": 0.1,
+    "fixed": [
+      51,
+      51
+    ],
+    "different": 36
+  },
+  {
+    "task": "nq",
+    "model": "flan_t5_xxl",
+    "split": true,
+    "C": 0.001,
+    "chosen": 3,
+    "validation_gain": [
+      [
+        0,
+        1,
+        3,
+        4,
+        6,
+        6
+      ],
+      [
+        0,
+        1,
+        1,
+        2,
+        4,
+        6
+      ]
+    ],
+    "fixed": [
+      171,
+      172
+    ],
+    "different": 24,
+    "selected_hits": 171,
+    "calls": [
+      200,
+      250
+    ],
+    "flexible": [
+      152,
+      172
+    ]
+  },
+  {
+    "task": "squad",
+    "model": "flan_t5_xxl",
+    "split": true,
+    "C": 0.001,
+    "chosen": 4,
+    "validation_gain": [
+      [
+        0,
+        2,
+        5,
+        5,
+        7,
+        8
+      ],
+      [
+        0,
+        2,
+        3,
+        5,
+        7,
+        9
+      ]
+    ],
+    "fixed": [
+      110,
+      111
+    ],
+    "different": 30,
+    "selected_hits": 111,
+    "calls": [
+      250,
+      250
+    ],
+    "flexible": [
+      110,
+      111
+    ]
+  },
+  {
+    "task": "trivia",
+    "model": "flan_t5_xxl",
+    "split": true,
+    "C": 0.001,
+    "chosen": 3,
+    "validation_gain": [
+      [
+        0,
+        3,
+        8,
+        9,
+        9,
+        10
+      ],
+      [
+        0,
+        3,
+        7,
+        9,
+        9,
+        10
+      ]
+    ],
+    "fixed": [
+      233,
+      232
+    ],
+    "different": 18,
+    "selected_hits": 233,
+    "calls": [
+      250,
+      250
+    ],
+    "flexible": [
+      233,
+      232
+    ]
+  },
+  {
+    "task": "2wikimultihopqa",
+    "model": "flan_t5_xxl",
+    "split": true,
+    "C": 0.001,
+    "chosen": 3,
+    "validation_gain": [
+      [
+        0,
+        2,
+        4,
+        6,
+        6,
+        8
+      ],
+      [
+        0,
+        1,
+        2,
+        6,
+        7,
+        8
+      ]
+    ],
+    "fixed": [
+      180,
+      180
+    ],
+    "different": 30,
+    "selected_hits": 180,
+    "calls": [
+      250,
+      250
+    ],
+    "flexible": [
+      180,
+      180
+    ]
+  },
+  {
+    "task": "hotpotqa",
+    "model": "flan_t5_xxl",
+    "split": true,
+    "C": 0.001,
+    "chosen": 3,
+    "validation_gain": [
+      [
+        0,
+        4,
+        5,
+        6,
+        7,
+        7
+      ],
+      [
+        0,
+        4,
+        5,
+        6,
+        7,
+        7
+      ]
+    ],
+    "fixed": [
+      142,
+      141
+    ],
+    "different": 34,
+    "selected_hits": 142,
+    "calls": [
+      200,
+      200
+    ],
+    "flexible": [
+      133,
+      134
+    ]
+  },
+  {
+    "task": "musique",
+    "model": "flan_t5_xxl",
+    "split": true,
+    "C": 0.001,
+    "chosen": 3,
+    "validation_gain": [
+      [
+        0,
+        0,
+        1,
+        3,
+        4,
+        4
+      ],
+      [
+        0,
+        0,
+        2,
+        2,
+        4,
+        4
+      ]
+    ],
+    "fixed": [
+      64,
+      64
+    ],
+    "different": 24,
+    "selected_hits": 64,
+    "calls": [
+      200,
+      200
+    ],
+    "flexible": [
+      62,
+      63
+    ]
+  },
+  {
+    "task": "nq",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.0001,
+    "fixed": [
+      171,
+      168
+    ],
+    "different": 22
+  },
+  {
+    "task": "squad",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.0001,
+    "fixed": [
+      104,
+      101
+    ],
+    "different": 38
+  },
+  {
+    "task": "trivia",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.0001,
+    "fixed": [
+      232,
+      234
+    ],
+    "different": 30
+  },
+  {
+    "task": "2wikimultihopqa",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.0001,
+    "fixed": [
+      183,
+      182
+    ],
+    "different": 40
+  },
+  {
+    "task": "hotpotqa",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.0001,
+    "fixed": [
+      139,
+      141
+    ],
+    "different": 28
+  },
+  {
+    "task": "musique",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.0001,
+    "fixed": [
+      63,
+      65
+    ],
+    "different": 34
+  },
+  {
+    "task": "nq",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.001,
+    "fixed": [
+      171,
+      169
+    ],
+    "different": 22
+  },
+  {
+    "task": "squad",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.001,
+    "fixed": [
+      110,
+      111
+    ],
+    "different": 30
+  },
+  {
+    "task": "trivia",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.001,
+    "fixed": [
+      234,
+      232
+    ],
+    "different": 16
+  },
+  {
+    "task": "2wikimultihopqa",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.001,
+    "fixed": [
+      180,
+      180
+    ],
+    "different": 30
+  },
+  {
+    "task": "hotpotqa",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.001,
+    "fixed": [
+      142,
+      141
+    ],
+    "different": 38
+  },
+  {
+    "task": "musique",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.001,
+    "fixed": [
+      64,
+      64
+    ],
+    "different": 26
+  },
+  {
+    "task": "nq",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.01,
+    "fixed": [
+      171,
+      169
+    ],
+    "different": 22
+  },
+  {
+    "task": "squad",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.01,
+    "fixed": [
+      111,
+      111
+    ],
+    "different": 28
+  },
+  {
+    "task": "trivia",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.01,
+    "fixed": [
+      233,
+      233
+    ],
+    "different": 32
+  },
+  {
+    "task": "2wikimultihopqa",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.01,
+    "fixed": [
+      177,
+      176
+    ],
+    "different": 20
+  },
+  {
+    "task": "hotpotqa",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.01,
+    "fixed": [
+      142,
+      143
+    ],
+    "different": 20
+  },
+  {
+    "task": "musique",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.01,
+    "fixed": [
+      63,
+      59
+    ],
+    "different": 26
+  },
+  {
+    "task": "nq",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.1,
+    "fixed": [
+      163,
+      168
+    ],
+    "different": 48
+  },
+  {
+    "task": "squad",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.1,
+    "fixed": [
+      106,
+      105
+    ],
+    "different": 40
+  },
+  {
+    "task": "trivia",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.1,
+    "fixed": [
+      231,
+      230
+    ],
+    "different": 38
+  },
+  {
+    "task": "2wikimultihopqa",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.1,
+    "fixed": [
+      179,
+      181
+    ],
+    "different": 34
+  },
+  {
+    "task": "hotpotqa",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.1,
+    "fixed": [
+      139,
+      142
+    ],
+    "different": 36
+  },
+  {
+    "task": "musique",
+    "model": "flan_t5_xxl",
+    "split": false,
+    "C": 0.1,
+    "fixed": [
+      62,
+      62
+    ],
+    "different": 30
+  },
+  {
+    "task": "nq",
+    "model": "gpt",
+    "split": true,
+    "C": 0.001,
+    "chosen": 3,
+    "validation_gain": [
+      [
+        0,
+        1,
+        2,
+        0,
+        -1,
+        -1
+      ],
+      [
+        0,
+        1,
+        2,
+        0,
+        -1,
+        -1
+      ]
+    ],
+    "fixed": [
+      195,
+      195
+    ],
+    "different": 12,
+    "selected_hits": 195,
+    "calls": [
+      100,
+      100
+    ],
+    "flexible": [
+      204,
+      205
+    ]
+  },
+  {
+    "task": "squad",
+    "model": "gpt",
+    "split": true,
+    "C": 0.001,
+    "chosen": 3,
+    "validation_gain": [
+      [
+        0,
+        0,
+        -2,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        1,
+        1,
+        0
+      ]
+    ],
+    "fixed": [
+      88,
+      87
+    ],
+    "different": 16,
+    "selected_hits": 88,
+    "calls": [
+      200,
+      150
+    ],
+    "flexible": [
+      88,
+      85
+    ]
+  },
+  {
+    "task": "trivia",
+    "model": "gpt",
+    "split": true,
+    "C": 0.001,
+    "chosen": 3,
+    "validation_gain": [
+      [
+        0,
+        1,
+        0,
+        0,
+        -1,
+        -1
+      ],
+      [
+        0,
+        1,
+        0,
+        -1,
+        -1,
+        -1
+      ]
+    ],
+    "fixed": [
+      303,
+      305
+    ],
+    "different": 12,
+    "selected_hits": 303,
+    "calls": [
+      50,
+      50
+    ],
+    "flexible": [
+      318,
+      318
+    ]
+  },
+  {
+    "task": "2wikimultihopqa",
+    "model": "gpt",
+    "split": true,
+    "C": 0.001,
+    "chosen": 3,
+    "validation_gain": [
+      [
+        0,
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      [
+        0,
+        2,
+        2,
+        2,
+        3,
+        3
+      ]
+    ],
+    "fixed": [
+      195,
+      196
+    ],
+    "different": 10,
+    "selected_hits": 195,
+    "calls": [
+      100,
+      200
+    ],
+    "flexible": [
+      180,
+      193
+    ]
+  },
+  {
+    "task": "hotpotqa",
+    "model": "gpt",
+    "split": true,
+    "C": 0.001,
+    "chosen": 3,
+    "validation_gain": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "fixed": [
+      192,
+      191
+    ],
+    "different": 10,
+    "selected_hits": 192,
+    "calls": [
+      0,
+      0
+    ],
+    "flexible": [
+      187,
+      187
+    ]
+  },
+  {
+    "task": "musique",
+    "model": "gpt",
+    "split": true,
+    "C": 0.001,
+    "chosen": 3,
+    "validation_gain": [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "fixed": [
+      87,
+      87
+    ],
+    "different": 16,
+    "selected_hits": 87,
+    "calls": [
+      150,
+      0
+    ],
+    "flexible": [
+      91,
+      87
+    ]
+  },
+  {
+    "task": "nq",
+    "model": "gpt",
+    "split": false,
+    "C": 0.0001,
+    "fixed": [
+      197,
+      197
+    ],
+    "different": 2
+  },
+  {
+    "task": "squad",
+    "model": "gpt",
+    "split": false,
+    "C": 0.0001,
+    "fixed": [
+      91,
+      91
+    ],
+    "different": 8
+  },
+  {
+    "task": "trivia",
+    "model": "gpt",
+    "split": false,
+    "C": 0.0001,
+    "fixed": [
+      305,
+      305
+    ],
+    "different": 2
+  },
+  {
+    "task": "2wikimultihopqa",
+    "model": "gpt",
+    "split": false,
+    "C": 0.0001,
+    "fixed": [
+      198,
+      198
+    ],
+    "different": 2
+  },
+  {
+    "task": "hotpotqa",
+    "model": "gpt",
+    "split": false,
+    "C": 0.0001,
+    "fixed": [
+      193,
+      193
+    ],
+    "different": 2
+  },
+  {
+    "task": "musique",
+    "model": "gpt",
+    "split": false,
+    "C": 0.0001,
+    "fixed": [
+      89,
+      87
+    ],
+    "different": 16
+  },
+  {
+    "task": "nq",
+    "model": "gpt",
+    "split": false,
+    "C": 0.001,
+    "fixed": [
+      195,
+      195
+    ],
+    "different": 10
+  },
+  {
+    "task": "squad",
+    "model": "gpt",
+    "split": false,
+    "C": 0.001,
+    "fixed": [
+      88,
+      87
+    ],
+    "different": 16
+  },
+  {
+    "task": "trivia",
+    "model": "gpt",
+    "split": false,
+    "C": 0.001,
+    "fixed": [
+      303,
+      305
+    ],
+    "different": 10
+  },
+  {
+    "task": "2wikimultihopqa",
+    "model": "gpt",
+    "split": false,
+    "C": 0.001,
+    "fixed": [
+      195,
+      196
+    ],
+    "different": 12
+  },
+  {
+    "task": "hotpotqa",
+    "model": "gpt",
+    "split": false,
+    "C": 0.001,
+    "fixed": [
+      192,
+      191
+    ],
+    "different": 10
+  },
+  {
+    "task": "musique",
+    "model": "gpt",
+    "split": false,
+    "C": 0.001,
+    "fixed": [
+      87,
+      87
+    ],
+    "different": 16
+  },
+  {
+    "task": "nq",
+    "model": "gpt",
+    "split": false,
+    "C": 0.01,
+    "fixed": [
+      194,
+      192
+    ],
+    "different": 26
+  },
+  {
+    "task": "squad",
+    "model": "gpt",
+    "split": false,
+    "C": 0.01,
+    "fixed": [
+      82,
+      81
+    ],
+    "different": 14
+  },
+  {
+    "task": "trivia",
+    "model": "gpt",
+    "split": false,
+    "C": 0.01,
+    "fixed": [
+      306,
+      305
+    ],
+    "different": 12
+  },
+  {
+    "task": "2wikimultihopqa",
+    "model": "gpt",
+    "split": false,
+    "C": 0.01,
+    "fixed": [
+      195,
+      194
+    ],
+    "different": 16
+  },
+  {
+    "task": "hotpotqa",
+    "model": "gpt",
+    "split": false,
+    "C": 0.01,
+    "fixed": [
+      193,
+      192
+    ],
+    "different": 8
+  },
+  {
+    "task": "musique",
+    "model": "gpt",
+    "split": false,
+    "C": 0.01,
+    "fixed": [
+      86,
+      85
+    ],
+    "different": 8
+  },
+  {
+    "task": "nq",
+    "model": "gpt",
+    "split": false,
+    "C": 0.1,
+    "fixed": [
+      191,
+      189
+    ],
+    "different": 22
+  },
+  {
+    "task": "squad",
+    "model": "gpt",
+    "split": false,
+    "C": 0.1,
+    "fixed": [
+      84,
+      84
+    ],
+    "different": 26
+  },
+  {
+    "task": "trivia",
+    "model": "gpt",
+    "split": false,
+    "C": 0.1,
+    "fixed": [
+      305,
+      303
+    ],
+    "different": 28
+  },
+  {
+    "task": "2wikimultihopqa",
+    "model": "gpt",
+    "split": false,
+    "C": 0.1,
+    "fixed": [
+      191,
+      193
+    ],
+    "different": 30
+  },
+  {
+    "task": "hotpotqa",
+    "model": "gpt",
+    "split": false,
+    "C": 0.1,
+    "fixed": [
+      192,
+      193
+    ],
+    "different": 22
+  },
+  {
+    "task": "musique",
+    "model": "gpt",
+    "split": false,
+    "C": 0.1,
+    "fixed": [
+      87,
+      89
+    ],
+    "different": 20
+  }
+]

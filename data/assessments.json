@@ -1,0 +1,59 @@
+{
+  "popqa": {
+    "pairs": 12,
+    "original_delta": 0,
+    "identical_categories": 24,
+    "any_unknown": 0,
+    "agreed_binary": 24,
+    "changed_binary": 2,
+    "complete_pairs": 12,
+    "complete_pairs_delta": 2,
+    "all_pairs_bounds": [
+      2,
+      2
+    ],
+    "identical_text_pairs": 0,
+    "equal_text_bounds": [
+      2,
+      2
+    ]
+  },
+  "replication": {
+    "pairs": 86,
+    "original_delta": 3,
+    "identical_categories": 171,
+    "any_unknown": 1,
+    "agreed_binary": 171,
+    "changed_binary": 1,
+    "complete_pairs": 85,
+    "complete_pairs_delta": 4,
+    "all_pairs_bounds": [
+      3,
+      4
+    ],
+    "identical_text_pairs": 4,
+    "equal_text_bounds": [
+      3,
+      4
+    ]
+  },
+  "adaptive": {
+    "pairs": 382,
+    "original_delta": -3,
+    "identical_categories": 761,
+    "any_unknown": 32,
+    "agreed_binary": 732,
+    "changed_binary": 50,
+    "complete_pairs": 358,
+    "complete_pairs_delta": -5,
+    "all_pairs_bounds": [
+      -21,
+      11
+    ],
+    "identical_text_pairs": 84,
+    "equal_text_bounds": [
+      -17,
+      7
+    ]
+  }
+}

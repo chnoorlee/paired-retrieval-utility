@@ -1,0 +1,1323 @@
+{
+  "popqa": {
+    "rows": 3200,
+    "direct": 372,
+    "quartiles": {
+      "four": [
+        62,
+        38,
+        21,
+        14
+      ],
+      "three": [
+        63,
+        37,
+        18,
+        17
+      ]
+    },
+    "results": [
+      {
+        "scheme": "four",
+        "quota": 25,
+        "price": null,
+        "calls": 800,
+        "hits": 434,
+        "net_hits": 434,
+        "uniform_hits": 405.75
+      },
+      {
+        "scheme": "four",
+        "quota": 25,
+        "price": 0,
+        "calls": 800,
+        "hits": 434,
+        "net_hits": 434,
+        "uniform_hits": 405.75
+      },
+      {
+        "scheme": "four",
+        "quota": 25,
+        "price": 0.01,
+        "calls": 800,
+        "hits": 434,
+        "net_hits": 426.0,
+        "uniform_hits": 405.75
+      },
+      {
+        "scheme": "four",
+        "quota": 25,
+        "price": 0.05,
+        "calls": 800,
+        "hits": 434,
+        "net_hits": 394.0,
+        "uniform_hits": 405.75
+      },
+      {
+        "scheme": "four",
+        "quota": 25,
+        "price": 0.1,
+        "calls": 267,
+        "hits": 396,
+        "net_hits": 369.3,
+        "uniform_hits": 383.2640625
+      },
+      {
+        "scheme": "four",
+        "quota": 50,
+        "price": null,
+        "calls": 1600,
+        "hits": 472,
+        "net_hits": 472,
+        "uniform_hits": 439.5
+      },
+      {
+        "scheme": "four",
+        "quota": 50,
+        "price": 0,
+        "calls": 1600,
+        "hits": 472,
+        "net_hits": 472,
+        "uniform_hits": 439.5
+      },
+      {
+        "scheme": "four",
+        "quota": 50,
+        "price": 0.01,
+        "calls": 1521,
+        "hits": 473,
+        "net_hits": 457.79,
+        "uniform_hits": 436.1671875
+      },
+      {
+        "scheme": "four",
+        "quota": 50,
+        "price": 0.05,
+        "calls": 871,
+        "hits": 437,
+        "net_hits": 393.45,
+        "uniform_hits": 408.7453125
+      },
+      {
+        "scheme": "four",
+        "quota": 50,
+        "price": 0.1,
+        "calls": 267,
+        "hits": 396,
+        "net_hits": 369.3,
+        "uniform_hits": 383.2640625
+      },
+      {
+        "scheme": "four",
+        "quota": 75,
+        "price": null,
+        "calls": 2400,
+        "hits": 493,
+        "net_hits": 493,
+        "uniform_hits": 473.25
+      },
+      {
+        "scheme": "four",
+        "quota": 75,
+        "price": 0,
+        "calls": 1623,
+        "hits": 474,
+        "net_hits": 474,
+        "uniform_hits": 440.4703125
+      },
+      {
+        "scheme": "four",
+        "quota": 75,
+        "price": 0.01,
+        "calls": 1521,
+        "hits": 473,
+        "net_hits": 457.79,
+        "uniform_hits": 436.1671875
+      },
+      {
+        "scheme": "four",
+        "quota": 75,
+        "price": 0.05,
+        "calls": 871,
+        "hits": 437,
+        "net_hits": 393.45,
+        "uniform_hits": 408.7453125
+      },
+      {
+        "scheme": "four",
+        "quota": 75,
+        "price": 0.1,
+        "calls": 267,
+        "hits": 396,
+        "net_hits": 369.3,
+        "uniform_hits": 383.2640625
+      },
+      {
+        "scheme": "four",
+        "quota": 100,
+        "price": null,
+        "calls": 3200,
+        "hits": 507,
+        "net_hits": 507,
+        "uniform_hits": 507.0
+      },
+      {
+        "scheme": "four",
+        "quota": 100,
+        "price": 0,
+        "calls": 1623,
+        "hits": 474,
+        "net_hits": 474,
+        "uniform_hits": 440.4703125
+      },
+      {
+        "scheme": "four",
+        "quota": 100,
+        "price": 0.01,
+        "calls": 1521,
+        "hits": 473,
+        "net_hits": 457.79,
+        "uniform_hits": 436.1671875
+      },
+      {
+        "scheme": "four",
+        "quota": 100,
+        "price": 0.05,
+        "calls": 871,
+        "hits": 437,
+        "net_hits": 393.45,
+        "uniform_hits": 408.7453125
+      },
+      {
+        "scheme": "four",
+        "quota": 100,
+        "price": 0.1,
+        "calls": 267,
+        "hits": 396,
+        "net_hits": 369.3,
+        "uniform_hits": 383.2640625
+      },
+      {
+        "scheme": "three",
+        "quota": 25,
+        "price": null,
+        "calls": 800,
+        "hits": 435,
+        "net_hits": 435,
+        "uniform_hits": 405.75
+      },
+      {
+        "scheme": "three",
+        "quota": 25,
+        "price": 0,
+        "calls": 800,
+        "hits": 435,
+        "net_hits": 435,
+        "uniform_hits": 405.75
+      },
+      {
+        "scheme": "three",
+        "quota": 25,
+        "price": 0.01,
+        "calls": 800,
+        "hits": 435,
+        "net_hits": 427.0,
+        "uniform_hits": 405.75
+      },
+      {
+        "scheme": "three",
+        "quota": 25,
+        "price": 0.05,
+        "calls": 800,
+        "hits": 435,
+        "net_hits": 395.0,
+        "uniform_hits": 405.75
+      },
+      {
+        "scheme": "three",
+        "quota": 25,
+        "price": 0.1,
+        "calls": 312,
+        "hits": 400,
+        "net_hits": 368.8,
+        "uniform_hits": 385.1625
+      },
+      {
+        "scheme": "three",
+        "quota": 50,
+        "price": null,
+        "calls": 1600,
+        "hits": 472,
+        "net_hits": 472,
+        "uniform_hits": 439.5
+      },
+      {
+        "scheme": "three",
+        "quota": 50,
+        "price": 0,
+        "calls": 1600,
+        "hits": 472,
+        "net_hits": 472,
+        "uniform_hits": 439.5
+      },
+      {
+        "scheme": "three",
+        "quota": 50,
+        "price": 0.01,
+        "calls": 1522,
+        "hits": 472,
+        "net_hits": 456.78,
+        "uniform_hits": 436.209375
+      },
+      {
+        "scheme": "three",
+        "quota": 50,
+        "price": 0.05,
+        "calls": 881,
+        "hits": 437,
+        "net_hits": 392.95,
+        "uniform_hits": 409.1671875
+      },
+      {
+        "scheme": "three",
+        "quota": 50,
+        "price": 0.1,
+        "calls": 312,
+        "hits": 400,
+        "net_hits": 368.8,
+        "uniform_hits": 385.1625
+      },
+      {
+        "scheme": "three",
+        "quota": 75,
+        "price": null,
+        "calls": 2400,
+        "hits": 490,
+        "net_hits": 490,
+        "uniform_hits": 473.25
+      },
+      {
+        "scheme": "three",
+        "quota": 75,
+        "price": 0,
+        "calls": 1620,
+        "hits": 474,
+        "net_hits": 474,
+        "uniform_hits": 440.34375
+      },
+      {
+        "scheme": "three",
+        "quota": 75,
+        "price": 0.01,
+        "calls": 1522,
+        "hits": 472,
+        "net_hits": 456.78,
+        "uniform_hits": 436.209375
+      },
+      {
+        "scheme": "three",
+        "quota": 75,
+        "price": 0.05,
+        "calls": 881,
+        "hits": 437,
+        "net_hits": 392.95,
+        "uniform_hits": 409.1671875
+      },
+      {
+        "scheme": "three",
+        "quota": 75,
+        "price": 0.1,
+        "calls": 312,
+        "hits": 400,
+        "net_hits": 368.8,
+        "uniform_hits": 385.1625
+      },
+      {
+        "scheme": "three",
+        "quota": 100,
+        "price": null,
+        "calls": 3200,
+        "hits": 507,
+        "net_hits": 507,
+        "uniform_hits": 507.0
+      },
+      {
+        "scheme": "three",
+        "quota": 100,
+        "price": 0,
+        "calls": 1620,
+        "hits": 474,
+        "net_hits": 474,
+        "uniform_hits": 440.34375
+      },
+      {
+        "scheme": "three",
+        "quota": 100,
+        "price": 0.01,
+        "calls": 1522,
+        "hits": 472,
+        "net_hits": 456.78,
+        "uniform_hits": 436.209375
+      },
+      {
+        "scheme": "three",
+        "quota": 100,
+        "price": 0.05,
+        "calls": 881,
+        "hits": 437,
+        "net_hits": 392.95,
+        "uniform_hits": 409.1671875
+      },
+      {
+        "scheme": "three",
+        "quota": 100,
+        "price": 0.1,
+        "calls": 312,
+        "hits": 400,
+        "net_hits": 368.8,
+        "uniform_hits": 385.1625
+      }
+    ],
+    "skipped_at_half_zero": [],
+    "reranked_half_cap_95": {
+      "four": {
+        "cap_minus_exact_pp": [
+          -0.0625,
+          0.0625
+        ],
+        "cap_minus_expected_subset_pp": [
+          -0.012305664062499909,
+          0.09515820312500002
+        ],
+        "cap_minus_direct_pp": [
+          2.46875,
+          3.90625
+        ],
+        "coverage_pct": [
+          48.96875,
+          50.0
+        ]
+      },
+      "three": {
+        "cap_minus_exact_pp": [
+          0.0,
+          0.09375
+        ],
+        "cap_minus_expected_subset_pp": [
+          0.0,
+          0.12968945312500016
+        ],
+        "cap_minus_direct_pp": [
+          2.4375,
+          3.8757812499999886
+        ],
+        "coverage_pct": [
+          48.875,
+          50.0
+        ]
+      },
+      "cap_four_minus_three_pp": [
+        -0.0625,
+        0.09375
+      ]
+    },
+    "replicates": 10000
+  },
+  "replication": {
+    "rows": 3200,
+    "direct": 574,
+    "quartiles": {
+      "four": [
+        -14,
+        -12,
+        -33,
+        -43
+      ],
+      "three": [
+        -4,
+        -25,
+        -32,
+        -41
+      ]
+    },
+    "results": [
+      {
+        "scheme": "four",
+        "quota": 25,
+        "price": null,
+        "calls": 800,
+        "hits": 560,
+        "net_hits": 560,
+        "uniform_hits": 548.5
+      },
+      {
+        "scheme": "four",
+        "quota": 25,
+        "price": 0,
+        "calls": 800,
+        "hits": 560,
+        "net_hits": 560,
+        "uniform_hits": 548.5
+      },
+      {
+        "scheme": "four",
+        "quota": 25,
+        "price": 0.01,
+        "calls": 800,
+        "hits": 560,
+        "net_hits": 552.0,
+        "uniform_hits": 548.5
+      },
+      {
+        "scheme": "four",
+        "quota": 25,
+        "price": 0.05,
+        "calls": 800,
+        "hits": 560,
+        "net_hits": 520.0,
+        "uniform_hits": 548.5
+      },
+      {
+        "scheme": "four",
+        "quota": 25,
+        "price": 0.1,
+        "calls": 278,
+        "hits": 564,
+        "net_hits": 536.2,
+        "uniform_hits": 565.13875
+      },
+      {
+        "scheme": "four",
+        "quota": 50,
+        "price": null,
+        "calls": 1600,
+        "hits": 548,
+        "net_hits": 548,
+        "uniform_hits": 523.0
+      },
+      {
+        "scheme": "four",
+        "quota": 50,
+        "price": 0,
+        "calls": 1600,
+        "hits": 548,
+        "net_hits": 548,
+        "uniform_hits": 523.0
+      },
+      {
+        "scheme": "four",
+        "quota": 50,
+        "price": 0.01,
+        "calls": 1600,
+        "hits": 548,
+        "net_hits": 532.0,
+        "uniform_hits": 523.0
+      },
+      {
+        "scheme": "four",
+        "quota": 50,
+        "price": 0.05,
+        "calls": 1193,
+        "hits": 564,
+        "net_hits": 504.35,
+        "uniform_hits": 535.973125
+      },
+      {
+        "scheme": "four",
+        "quota": 50,
+        "price": 0.1,
+        "calls": 278,
+        "hits": 564,
+        "net_hits": 536.2,
+        "uniform_hits": 565.13875
+      },
+      {
+        "scheme": "four",
+        "quota": 75,
+        "price": null,
+        "calls": 2400,
+        "hits": 515,
+        "net_hits": 515,
+        "uniform_hits": 497.5
+      },
+      {
+        "scheme": "four",
+        "quota": 75,
+        "price": 0,
+        "calls": 2400,
+        "hits": 515,
+        "net_hits": 515,
+        "uniform_hits": 497.5
+      },
+      {
+        "scheme": "four",
+        "quota": 75,
+        "price": 0.01,
+        "calls": 2226,
+        "hits": 520,
+        "net_hits": 497.74,
+        "uniform_hits": 503.04625
+      },
+      {
+        "scheme": "four",
+        "quota": 75,
+        "price": 0.05,
+        "calls": 1193,
+        "hits": 564,
+        "net_hits": 504.35,
+        "uniform_hits": 535.973125
+      },
+      {
+        "scheme": "four",
+        "quota": 75,
+        "price": 0.1,
+        "calls": 278,
+        "hits": 564,
+        "net_hits": 536.2,
+        "uniform_hits": 565.13875
+      },
+      {
+        "scheme": "four",
+        "quota": 100,
+        "price": null,
+        "calls": 3200,
+        "hits": 472,
+        "net_hits": 472,
+        "uniform_hits": 472.0
+      },
+      {
+        "scheme": "four",
+        "quota": 100,
+        "price": 0,
+        "calls": 2430,
+        "hits": 514,
+        "net_hits": 514,
+        "uniform_hits": 496.54375
+      },
+      {
+        "scheme": "four",
+        "quota": 100,
+        "price": 0.01,
+        "calls": 2226,
+        "hits": 520,
+        "net_hits": 497.74,
+        "uniform_hits": 503.04625
+      },
+      {
+        "scheme": "four",
+        "quota": 100,
+        "price": 0.05,
+        "calls": 1193,
+        "hits": 564,
+        "net_hits": 504.35,
+        "uniform_hits": 535.973125
+      },
+      {
+        "scheme": "four",
+        "quota": 100,
+        "price": 0.1,
+        "calls": 278,
+        "hits": 564,
+        "net_hits": 536.2,
+        "uniform_hits": 565.13875
+      },
+      {
+        "scheme": "three",
+        "quota": 25,
+        "price": null,
+        "calls": 800,
+        "hits": 570,
+        "net_hits": 570,
+        "uniform_hits": 548.5
+      },
+      {
+        "scheme": "three",
+        "quota": 25,
+        "price": 0,
+        "calls": 800,
+        "hits": 570,
+        "net_hits": 570,
+        "uniform_hits": 548.5
+      },
+      {
+        "scheme": "three",
+        "quota": 25,
+        "price": 0.01,
+        "calls": 800,
+        "hits": 570,
+        "net_hits": 562.0,
+        "uniform_hits": 548.5
+      },
+      {
+        "scheme": "three",
+        "quota": 25,
+        "price": 0.05,
+        "calls": 800,
+        "hits": 570,
+        "net_hits": 530.0,
+        "uniform_hits": 548.5
+      },
+      {
+        "scheme": "three",
+        "quota": 25,
+        "price": 0.1,
+        "calls": 332,
+        "hits": 566,
+        "net_hits": 532.8,
+        "uniform_hits": 563.4175
+      },
+      {
+        "scheme": "three",
+        "quota": 50,
+        "price": null,
+        "calls": 1600,
+        "hits": 545,
+        "net_hits": 545,
+        "uniform_hits": 523.0
+      },
+      {
+        "scheme": "three",
+        "quota": 50,
+        "price": 0,
+        "calls": 1600,
+        "hits": 545,
+        "net_hits": 545,
+        "uniform_hits": 523.0
+      },
+      {
+        "scheme": "three",
+        "quota": 50,
+        "price": 0.01,
+        "calls": 1600,
+        "hits": 545,
+        "net_hits": 529.0,
+        "uniform_hits": 523.0
+      },
+      {
+        "scheme": "three",
+        "quota": 50,
+        "price": 0.05,
+        "calls": 1205,
+        "hits": 570,
+        "net_hits": 509.75,
+        "uniform_hits": 535.590625
+      },
+      {
+        "scheme": "three",
+        "quota": 50,
+        "price": 0.1,
+        "calls": 332,
+        "hits": 566,
+        "net_hits": 532.8,
+        "uniform_hits": 563.4175
+      },
+      {
+        "scheme": "three",
+        "quota": 75,
+        "price": null,
+        "calls": 2400,
+        "hits": 513,
+        "net_hits": 513,
+        "uniform_hits": 497.5
+      },
+      {
+        "scheme": "three",
+        "quota": 75,
+        "price": 0,
+        "calls": 2389,
+        "hits": 516,
+        "net_hits": 516,
+        "uniform_hits": 497.850625
+      },
+      {
+        "scheme": "three",
+        "quota": 75,
+        "price": 0.01,
+        "calls": 2185,
+        "hits": 524,
+        "net_hits": 502.15,
+        "uniform_hits": 504.353125
+      },
+      {
+        "scheme": "three",
+        "quota": 75,
+        "price": 0.05,
+        "calls": 1205,
+        "hits": 570,
+        "net_hits": 509.75,
+        "uniform_hits": 535.590625
+      },
+      {
+        "scheme": "three",
+        "quota": 75,
+        "price": 0.1,
+        "calls": 332,
+        "hits": 566,
+        "net_hits": 532.8,
+        "uniform_hits": 563.4175
+      },
+      {
+        "scheme": "three",
+        "quota": 100,
+        "price": null,
+        "calls": 3200,
+        "hits": 472,
+        "net_hits": 472,
+        "uniform_hits": 472.0
+      },
+      {
+        "scheme": "three",
+        "quota": 100,
+        "price": 0,
+        "calls": 2389,
+        "hits": 516,
+        "net_hits": 516,
+        "uniform_hits": 497.850625
+      },
+      {
+        "scheme": "three",
+        "quota": 100,
+        "price": 0.01,
+        "calls": 2185,
+        "hits": 524,
+        "net_hits": 502.15,
+        "uniform_hits": 504.353125
+      },
+      {
+        "scheme": "three",
+        "quota": 100,
+        "price": 0.05,
+        "calls": 1205,
+        "hits": 570,
+        "net_hits": 509.75,
+        "uniform_hits": 535.590625
+      },
+      {
+        "scheme": "three",
+        "quota": 100,
+        "price": 0.1,
+        "calls": 332,
+        "hits": 566,
+        "net_hits": 532.8,
+        "uniform_hits": 563.4175
+      }
+    ],
+    "skipped_at_half_zero": [],
+    "reranked_half_cap_95": {
+      "four": {
+        "cap_minus_exact_pp": [
+          0.0,
+          0.0
+        ],
+        "cap_minus_expected_subset_pp": [
+          0.0,
+          0.0
+        ],
+        "cap_minus_direct_pp": [
+          -1.625,
+          0.0
+        ],
+        "coverage_pct": [
+          50.0,
+          50.0
+        ]
+      },
+      "three": {
+        "cap_minus_exact_pp": [
+          0.0,
+          0.0
+        ],
+        "cap_minus_expected_subset_pp": [
+          0.0,
+          0.0
+        ],
+        "cap_minus_direct_pp": [
+          -1.6875,
+          -0.0625
+        ],
+        "coverage_pct": [
+          50.0,
+          50.0
+        ]
+      },
+      "cap_four_minus_three_pp": [
+        -0.125,
+        0.25
+      ]
+    },
+    "replicates": 10000
+  },
+  "adaptive": {
+    "rows": 9000,
+    "direct": 1996,
+    "quartiles": {
+      "four": [
+        449,
+        309,
+        240,
+        148
+      ],
+      "three": [
+        428,
+        333,
+        220,
+        165
+      ]
+    },
+    "results": [
+      {
+        "scheme": "four",
+        "quota": 25,
+        "price": null,
+        "calls": 2250,
+        "hits": 2445,
+        "net_hits": 2445,
+        "uniform_hits": 2282.5
+      },
+      {
+        "scheme": "four",
+        "quota": 25,
+        "price": 0,
+        "calls": 2250,
+        "hits": 2445,
+        "net_hits": 2445,
+        "uniform_hits": 2282.5
+      },
+      {
+        "scheme": "four",
+        "quota": 25,
+        "price": 0.01,
+        "calls": 2250,
+        "hits": 2445,
+        "net_hits": 2422.5,
+        "uniform_hits": 2282.5
+      },
+      {
+        "scheme": "four",
+        "quota": 25,
+        "price": 0.05,
+        "calls": 2039,
+        "hits": 2440,
+        "net_hits": 2338.05,
+        "uniform_hits": 2295.536
+      },
+      {
+        "scheme": "four",
+        "quota": 25,
+        "price": 0.1,
+        "calls": 1662,
+        "hits": 2437,
+        "net_hits": 2270.8,
+        "uniform_hits": 2295.582
+      },
+      {
+        "scheme": "four",
+        "quota": 50,
+        "price": null,
+        "calls": 4500,
+        "hits": 2754,
+        "net_hits": 2754,
+        "uniform_hits": 2569.0
+      },
+      {
+        "scheme": "four",
+        "quota": 50,
+        "price": 0,
+        "calls": 4354,
+        "hits": 2768,
+        "net_hits": 2768,
+        "uniform_hits": 2580.714
+      },
+      {
+        "scheme": "four",
+        "quota": 50,
+        "price": 0.01,
+        "calls": 4270,
+        "hits": 2773,
+        "net_hits": 2730.3,
+        "uniform_hits": 2586.4880000000003
+      },
+      {
+        "scheme": "four",
+        "quota": 50,
+        "price": 0.05,
+        "calls": 3540,
+        "hits": 2749,
+        "net_hits": 2572.0,
+        "uniform_hits": 2590.8759999999997
+      },
+      {
+        "scheme": "four",
+        "quota": 50,
+        "price": 0.1,
+        "calls": 3162,
+        "hits": 2746,
+        "net_hits": 2429.8,
+        "uniform_hits": 2590.832
+      },
+      {
+        "scheme": "four",
+        "quota": 75,
+        "price": null,
+        "calls": 6750,
+        "hits": 2994,
+        "net_hits": 2994,
+        "uniform_hits": 2855.5
+      },
+      {
+        "scheme": "four",
+        "quota": 75,
+        "price": 0,
+        "calls": 6125,
+        "hits": 3039,
+        "net_hits": 3039,
+        "uniform_hits": 2879.736
+      },
+      {
+        "scheme": "four",
+        "quota": 75,
+        "price": 0.01,
+        "calls": 5848,
+        "hits": 3029,
+        "net_hits": 2970.52,
+        "uniform_hits": 2881.948
+      },
+      {
+        "scheme": "four",
+        "quota": 75,
+        "price": 0.05,
+        "calls": 5040,
+        "hits": 3006,
+        "net_hits": 2754.0,
+        "uniform_hits": 2886.126
+      },
+      {
+        "scheme": "four",
+        "quota": 75,
+        "price": 0.1,
+        "calls": 4619,
+        "hits": 2999,
+        "net_hits": 2537.1,
+        "uniform_hits": 2880.43
+      },
+      {
+        "scheme": "four",
+        "quota": 100,
+        "price": null,
+        "calls": 9000,
+        "hits": 3142,
+        "net_hits": 3142,
+        "uniform_hits": 3142.0
+      },
+      {
+        "scheme": "four",
+        "quota": 100,
+        "price": 0,
+        "calls": 7616,
+        "hits": 3233,
+        "net_hits": 3233,
+        "uniform_hits": 3173.6479999999997
+      },
+      {
+        "scheme": "four",
+        "quota": 100,
+        "price": 0.01,
+        "calls": 7336,
+        "hits": 3223,
+        "net_hits": 3149.64,
+        "uniform_hits": 3175.3540000000003
+      },
+      {
+        "scheme": "four",
+        "quota": 100,
+        "price": 0.05,
+        "calls": 6355,
+        "hits": 3187,
+        "net_hits": 2869.25,
+        "uniform_hits": 3149.5200000000004
+      },
+      {
+        "scheme": "four",
+        "quota": 100,
+        "price": 0.1,
+        "calls": 5200,
+        "hits": 3104,
+        "net_hits": 2584.0,
+        "uniform_hits": 3010.9719999999998
+      },
+      {
+        "scheme": "three",
+        "quota": 25,
+        "price": null,
+        "calls": 2250,
+        "hits": 2424,
+        "net_hits": 2424,
+        "uniform_hits": 2282.5
+      },
+      {
+        "scheme": "three",
+        "quota": 25,
+        "price": 0,
+        "calls": 2250,
+        "hits": 2424,
+        "net_hits": 2424,
+        "uniform_hits": 2282.5
+      },
+      {
+        "scheme": "three",
+        "quota": 25,
+        "price": 0.01,
+        "calls": 2246,
+        "hits": 2424,
+        "net_hits": 2401.54,
+        "uniform_hits": 2282.7960000000003
+      },
+      {
+        "scheme": "three",
+        "quota": 25,
+        "price": 0.05,
+        "calls": 2030,
+        "hits": 2424,
+        "net_hits": 2322.5,
+        "uniform_hits": 2296.032
+      },
+      {
+        "scheme": "three",
+        "quota": 25,
+        "price": 0.1,
+        "calls": 1673,
+        "hits": 2421,
+        "net_hits": 2253.7,
+        "uniform_hits": 2296.3520000000003
+      },
+      {
+        "scheme": "three",
+        "quota": 50,
+        "price": null,
+        "calls": 4500,
+        "hits": 2757,
+        "net_hits": 2757,
+        "uniform_hits": 2569.0
+      },
+      {
+        "scheme": "three",
+        "quota": 50,
+        "price": 0,
+        "calls": 4351,
+        "hits": 2773,
+        "net_hits": 2773,
+        "uniform_hits": 2580.95
+      },
+      {
+        "scheme": "three",
+        "quota": 50,
+        "price": 0.01,
+        "calls": 4251,
+        "hits": 2778,
+        "net_hits": 2735.49,
+        "uniform_hits": 2587.456
+      },
+      {
+        "scheme": "three",
+        "quota": 50,
+        "price": 0.05,
+        "calls": 3535,
+        "hits": 2757,
+        "net_hits": 2580.25,
+        "uniform_hits": 2591.732
+      },
+      {
+        "scheme": "three",
+        "quota": 50,
+        "price": 0.1,
+        "calls": 3173,
+        "hits": 2753,
+        "net_hits": 2435.7,
+        "uniform_hits": 2591.602
+      },
+      {
+        "scheme": "three",
+        "quota": 75,
+        "price": null,
+        "calls": 6750,
+        "hits": 2977,
+        "net_hits": 2977,
+        "uniform_hits": 2855.5
+      },
+      {
+        "scheme": "three",
+        "quota": 75,
+        "price": 0,
+        "calls": 6109,
+        "hits": 3031,
+        "net_hits": 3031,
+        "uniform_hits": 2880.116
+      },
+      {
+        "scheme": "three",
+        "quota": 75,
+        "price": 0.01,
+        "calls": 5813,
+        "hits": 3023,
+        "net_hits": 2964.87,
+        "uniform_hits": 2882.896
+      },
+      {
+        "scheme": "three",
+        "quota": 75,
+        "price": 0.05,
+        "calls": 5035,
+        "hits": 3002,
+        "net_hits": 2750.25,
+        "uniform_hits": 2886.982
+      },
+      {
+        "scheme": "three",
+        "quota": 75,
+        "price": 0.1,
+        "calls": 4648,
+        "hits": 2995,
+        "net_hits": 2530.2,
+        "uniform_hits": 2883.3520000000003
+      },
+      {
+        "scheme": "three",
+        "quota": 100,
+        "price": null,
+        "calls": 9000,
+        "hits": 3142,
+        "net_hits": 3142,
+        "uniform_hits": 3142.0
+      },
+      {
+        "scheme": "three",
+        "quota": 100,
+        "price": 0,
+        "calls": 7602,
+        "hits": 3233,
+        "net_hits": 3233,
+        "uniform_hits": 3174.454
+      },
+      {
+        "scheme": "three",
+        "quota": 100,
+        "price": 0.01,
+        "calls": 7303,
+        "hits": 3224,
+        "net_hits": 3150.97,
+        "uniform_hits": 3176.576
+      },
+      {
+        "scheme": "three",
+        "quota": 100,
+        "price": 0.05,
+        "calls": 6385,
+        "hits": 3194,
+        "net_hits": 2874.75,
+        "uniform_hits": 3155.52
+      },
+      {
+        "scheme": "three",
+        "quota": 100,
+        "price": 0.1,
+        "calls": 5321,
+        "hits": 3111,
+        "net_hits": 2578.9,
+        "uniform_hits": 3029.2480000000005
+      }
+    ],
+    "skipped_at_half_zero": [
+      {
+        "dataset": "nq",
+        "model": "gpt",
+        "scheme": "four",
+        "calls_saved": 81,
+        "missed_benefits": 8,
+        "harms_avoided": 17,
+        "exact_minus_draft": -4,
+        "cap_minus_draft": 5,
+        "expected_random_subset_minus_draft": -2.704,
+        "cap_minus_expected_subset": 7.704000000000001
+      },
+      {
+        "dataset": "nq",
+        "model": "gpt",
+        "scheme": "three",
+        "calls_saved": 83,
+        "missed_benefits": 7,
+        "harms_avoided": 16,
+        "exact_minus_draft": -4,
+        "cap_minus_draft": 5,
+        "expected_random_subset_minus_draft": -2.672,
+        "cap_minus_expected_subset": 7.672000000000001
+      },
+      {
+        "dataset": "trivia",
+        "model": "gpt",
+        "scheme": "four",
+        "calls_saved": 65,
+        "missed_benefits": 3,
+        "harms_avoided": 8,
+        "exact_minus_draft": -15,
+        "cap_minus_draft": -10,
+        "expected_random_subset_minus_draft": -11.1,
+        "cap_minus_expected_subset": 1.0999999999999996
+      },
+      {
+        "dataset": "trivia",
+        "model": "gpt",
+        "scheme": "three",
+        "calls_saved": 66,
+        "missed_benefits": 3,
+        "harms_avoided": 10,
+        "exact_minus_draft": -17,
+        "cap_minus_draft": -10,
+        "expected_random_subset_minus_draft": -12.512,
+        "cap_minus_expected_subset": 2.5120000000000005
+      }
+    ],
+    "reranked_half_cap_95": {
+      "four": {
+        "cap_minus_exact_pp": [
+          0.03333333333333333,
+          0.3
+        ],
+        "cap_minus_expected_subset_pp": [
+          0.0017744444444441094,
+          0.21320222222222207
+        ],
+        "cap_minus_direct_pp": [
+          7.788888888888889,
+          9.46694444444444
+        ],
+        "coverage_pct": [
+          48.05555555555556,
+          48.7
+        ]
+      },
+      "three": {
+        "cap_minus_exact_pp": [
+          0.044444444444444446,
+          0.3111111111111111
+        ],
+        "cap_minus_expected_subset_pp": [
+          0.0037744444444435536,
+          0.21337999999999943
+        ],
+        "cap_minus_direct_pp": [
+          7.833333333333333,
+          9.5
+        ],
+        "coverage_pct": [
+          48.022222222222226,
+          48.67777777777778
+        ]
+      },
+      "cap_four_minus_three_pp": [
+        -0.24444444444444444,
+        0.18888888888888888
+      ]
+    },
+    "replicates": 10000
+  }
+}

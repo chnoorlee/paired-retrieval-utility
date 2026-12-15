@@ -24,6 +24,32 @@ after the Qwen development comparisons and archive feature extraction, before
 opening the new evaluation scores. It is a version record, not a prospective
 registration. Development results were known when designing the studies.
 
+## Follow-up analyses
+
+The original evaluation results were known before these exploratory checks.
+
+- [Paired refits](STABILITY.md) vary training and calibration questions in
+  400 paired draws with five generators. The central ranges of the joint
+  resampling differences span zero in all three studies.
+- [Caps, label choice, simulation and masked assessments](EXTENSIONS.md)
+  compare fixed and optional spending. Leaving some searches unused helped
+  in the archive. The positive-score rule still spent the full half budget
+  for SmolLM2 and scored below keeping every draft.
+- [Stopping after refitting](STOP_REFITS.md) compares using only positive
+  scores with filling the half quota on the same 400 draws. The mean
+  change was positive in the archive and negative for Qwen on PopQA.
+  SmolLM2 rarely left capacity unused. The plotting script reproduces
+  the archive and Qwen scatter plots.
+- [Retrieval sensitivity](RETRIEVERS.md) measures top-five alias presence
+  on 3,200 PopQA questions for BM25, dense search and rank fusion.
+  Regenerating the retrieval answers on 12 Qwen and 86 SmolLM2 disagreements
+  identifies differences between fixed policies for each retriever.
+  Estimating absolute hit rates would require answers on shared actions.
+
+Numerical replay starts from released records. Rebuilding fits, regenerating
+answers or reconstructing the index needs additional inputs and dependencies.
+The masked reference assessments were automated and share a model.
+
 ## Replay
 
 The [data dictionary](DATA.md) describes the CSVs, upstream sources,
