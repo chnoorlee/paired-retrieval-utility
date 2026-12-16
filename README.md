@@ -24,10 +24,19 @@ after the Qwen development comparisons and archive feature extraction, before
 opening the new evaluation scores. It is a version record, not a prospective
 registration. Development results were known when designing the studies.
 
+## Fixed answer key
+
+The [OpenBookQA experiment](OPENBOOK.md) refits both controllers with
+three retrievers under two training filters. The [protocol](plans/openbook.md)
+and CPU amendment preceded prediction. We invalidated the first run
+after discovering an overwritten output projection and reran all arms.
+
 ## Follow-up analyses
 
 The original evaluation results were known before these exploratory checks.
 
+- [Equal parameter counts](LATENT.md) compare supervised, tied and latent
+  four-logit models with the ordinary three-class fit at unit temperature.
 - [Paired refits](STABILITY.md) vary training and calibration questions in
   400 paired draws with five generators. The central ranges of the joint
   resampling differences span zero in all three studies.
@@ -60,6 +69,8 @@ CSVs in the data directory.
 
 ```sh
 python -B -m unittest
+python -B latent.py
+python -B openbook.py
 python -B historical.py --output historical.json
 python -B replay.py --output results.json
 python -B supplement.py candidates

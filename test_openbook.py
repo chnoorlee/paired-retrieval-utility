@@ -1,12 +1,17 @@
 """Check the fixed-allocation replay against direct, row-by-row calculations."""
 import csv
+import hashlib
 import io
+import json
+from pathlib import Path
 import random
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
 import openbook as ob
+import openbook_prepare as prep
 
 
 def synthetic_rows():
@@ -42,6 +47,53 @@ def hits(rows, actions, target):
 
 
 class OpenBookTest(unittest.TestCase):
+    def test_lock_guards(self):
+        folder = Path("unused")
+        with patch.object(prep, "digest", return_value="wrong"):
+            with self.assertRaisesRegex(ValueError, "rank mismatch"):
+                prep.check_inputs(folder)
+        for func, args in ((prep.fit_all, (folder, None, None, None)),
+                           (prep.verify_lock, (folder, None))):
+            with patch.object(prep, "digest", side_effect=[prep.RANK_SHA, prep.INVALID_PRED]):
+                with self.assertRaisesRegex(ValueError, "invalid first-run projection"):
+                    func(*args)
+
+    def test_public_scores_match_lock(self):
+        lock = ob.DATA.parents[1] / "plans" / "openbook_freeze.json"
+        record = json.loads(lock.read_text(encoding="utf8"))
+        self.assertEqual(record["ranks.json"], prep.RANK_SHA)
+        self.assertNotEqual(record["pred.npz"], prep.INVALID_PRED)
+        frozen = ob.DATA.with_name("openbook_scores.csv").read_bytes()
+        self.assertEqual(hashlib.sha256(frozen).hexdigest(), record["scores.csv"])
+        scores = list(csv.reader(io.StringIO(frozen.decode("utf8"))))
+        with ob.DATA.open(encoding="utf8", newline="") as stream:
+            data = list(csv.reader(stream))
+        keep = [i for i, k in enumerate(ob.COLUMNS) if k not in ob.OUTCOMES]
+        self.assertEqual(len(scores), 501)
+        self.assertEqual(scores, [[row[i] for i in keep] for row in data])
+
+    def test_public_outcomes(self):
+        self.assertEqual(hashlib.sha256(ob.DATA.read_bytes()).hexdigest(),
+                         "dc9cd975113c0d21074729bd0cbaaddce7dfd07d7c19644826ff0760ce1f7549")
+        with ob.DATA.open(encoding="utf8", newline="") as stream:
+            result = ob.analyze(ob.read_scores(stream), draws=16)
+        self.assertEqual(result["direct"], 233)
+        expected = {
+            "stem_bm25": (254, 254, 16, 3, 3),
+            "stem_dense": (261, 265, 18, 1, 5),
+            "stem_hybrid": (263, 263, 6, 0, 0),
+            "disjoint_bm25": (245, 245, 16, 2, 2),
+            "disjoint_dense": (261, 260, 14, 2, 1),
+            "disjoint_hybrid": (258, 262, 14, 0, 4),
+            "stem_bm25_to_dense": (262, 260, 16, 2, 0),
+            "stem_bm25_to_hybrid": (270, 270, 16, 2, 2),
+            "disjoint_bm25_to_dense": (255, 253, 16, 3, 1),
+            "disjoint_bm25_to_hybrid": (259, 258, 16, 3, 2),
+        }
+        keys = ("four", "three", "disagree", "wins", "losses")
+        self.assertEqual({k: tuple(v[x] for x in keys)
+                          for k, v in result["contrasts"].items()}, expected)
+
     def test_bad_rows(self):
         with self.assertRaises(ValueError):
             read(synthetic_rows()[:-1])
