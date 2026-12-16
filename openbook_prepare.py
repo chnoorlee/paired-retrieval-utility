@@ -135,12 +135,18 @@ def load_flan(model_dir, device):
             state[key] = dest.to(device)
             del source, val, buf
         check(not f.read(1), "trailing data")
+    check("lm_head.weight" in state and "shared.weight" in state, "missing table")
     for stack in ("encoder", "decoder"):
         state[stack + ".embed_tokens.weight"] = state["shared.weight"]
     net.load_state_dict(state, assign=True, strict=True)
-    net.tie_weights()
+    # T5 uses a shared input table but this checkpoint has a distinct LM head.
+    # Unconditional tie_weights() after loading overwrites that trained head.
+    check(net.config.scale_decoder_outputs is False, "unexpected T5 scaling")
+    for name, tensor in net.state_dict().items():
+        check(tensor.data_ptr() == state[name].data_ptr(), f"weight changed: {name}")
+    check(net.lm_head.weight.data_ptr() != net.shared.weight.data_ptr(), "tied output")
     check(all(p.dtype == torch.bfloat16 for p in net.parameters()), "weights")
-    return net.to(device).eval().requires_grad_(False)
+    return net.eval().requires_grad_(False)
 
 
 def generate(folder, model_dir, facts, rows, device, batch_size):

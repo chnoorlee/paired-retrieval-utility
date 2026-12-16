@@ -15,3 +15,20 @@ Primary contrast here is the difference in correct counts for four minus three o
 ## Hardware amendment before prediction
 
 The CUDA path ran out of memory during initialization or the first forward pass and produced no predictions. Run all arms on CPU BF16 with eager attention, 12 threads, length-sorted batches of eight per arm (stable sort by token count). Restore original order for fitting and evaluation. Where BM25 returns no facts the prompt is identical to direct, so reuse the direct prediction for that attempt. The quota counts attempts. The ranks are frozen at SHA-256 8243760ea3ae5175331f618768967ac52b9a2c5c2f49b6731537bdc9463d274c. No labels, prompts, quotas, contrasts or data filters change.
+
+## Implementation correction after the first evaluation
+
+Do not use the scores from df5fc74. In that run direct answers on the
+500 test items comprised 59 B and 441 C choices. After inspecting the
+aggregate evaluation (direct 126, both BM25 policies 121), we traced
+this to calling tie_weights() unconditionally after loading a checkpoint
+whose output projection and input embeddings differ. This replaced the
+trained output projection. The initial results do not evaluate FLAN-T5-base.
+
+We retain the original record in Git history. For the corrected run, keep
+the distinct projection, verify the assigned tensors and decoder scaling,
+regenerate every arm from scratch and refit both heads. Keep the same
+data, ranks, prompts, defaults, contrasts and uncertainty analyses. Freeze
+the corrected scores again before evaluating the corrected predictions.
+The answer key has already been used in the invalid run. The rerun uses
+the same test questions and is not an independent blind evaluation.
