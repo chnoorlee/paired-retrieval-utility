@@ -1,0 +1,13 @@
+# OpenBookQA revision experiment
+
+Design recorded before generating any FLAN predictions. Earlier PopQA and archive findings and split overlap counts are known. This is a revision extension, not a registration of the original paper.
+
+Use Ai2 OpenBookQA V1 Sep2018 Main English splits in file order, with all 500 test questions. Drop train stems seen in dev or test and dev stems seen in test, using refit_archive.norm. A second analysis also drops every train and dev row whose Additional.fact1 is in test. Use that field only for this decontamination and clustering. Neither rule controls exposure during pretraining or instruction tuning.
+
+Use the stem as query against the 1,326 Main facts, indexed in file order after stripping surrounding quotes. Use SQLite FTS5 BM25 (retrievers.query_expression), exhaustive CPU MiniLM (refit_archive.make_encoder), and retrievers.fusion at depth 50. Break ties by file index. Use the first five facts or as many as available. Include a test-only context control of five facts sampled without replacement by ordering indices on SHA256 of random|ID|index (zero based).
+
+Use frozen google/flan-t5-base 7bcac572ce56db69c1ea7c8af255c5d7c9672fc2, CUDA BF16 eval, first decoder step, pad start. Restrict to single-token letters A through D, argmax in label order. The optional prefix is "Facts:\n" followed by one fact per line and a blank line. Then "Question: {stem}\nA. {text}\nB. {text}\nC. {text}\nD. {text}\nAnswer with one letter:". Check length <= 512 without truncation. Use direct last decoder hidden states only as inputs. Low maximum probability within the four letters is a confidence comparator.
+
+For each retriever and each training filter refit both heads with refit_stability.fit, training-only scaling, C=0.001, per-head temperature on dev. Select exactly 250 questions by descending score and SHA256 of tie|ID ascending. Freeze the fitted scores and their digest before scoring with the official test keys. Use exact option correctness.
+
+Primary contrast here is the difference in correct counts for four minus three on BM25 with the stem filter. Report both other retrievers and both filters without selection. Also evaluate fixed BM25 allocations on the other retrievers. Give direct, always, uniform expectation and low-confidence results. Report exchanged questions, wins and losses. Use 10,000 paired question bootstrap draws with reranking at 250 per draw and stable copies. Report percentile 2.5 and 97.5 limits. Additionally resample whole supporting-fact groups with fixed original decisions, reporting the difference per question for variable sample sizes. All intervals condition on fitted scores. Keep raw questions, keys, generations and features local.
