@@ -1,6 +1,6 @@
 # Data dictionary and estimands
 
-Each row gives two observed binary outcomes for one benchmark question and
+Each row in the four original files gives two binary outcomes for one question and
 generator. A 1 means the answer passed an automatic rule. It need not be
 factually correct. The policy determines which outcome counts.
 
@@ -17,6 +17,15 @@ The two auxiliary CSVs do not add new response pairs.
 `smol_base` and `smol_rag` giving generated token counts through the first
 end marker, if present. LF SHA-256 is
 `84aa99c70916bbe2fdb79c27700ef2e0d3e2652a84b96037b56c0b5387a9ac19`.
+
+## Multiple-choice extension
+
+The [OpenBookQA tables and reconstruction notes](OPENBOOK.md) cover
+500 additional test questions. The scores-only file was frozen before
+rescoring. The paired file adds five correctness indicators. The
+matched-size archive stores Boolean actions, alignment ranks and axis
+labels. The identifier and metric definitions below apply to the original
+studies.
 
 ## Identifiers and pairing
 

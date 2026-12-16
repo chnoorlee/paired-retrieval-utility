@@ -120,3 +120,43 @@ actions. The latter changes both the sample size and the realized search
 rate. Only the fixed-action interval for disjoint hybrid excludes zero,
 favoring Three. The intervals are pointwise, with no multiplicity
 adjustment. Neither a general advantage nor equivalence follows.
+
+## Matched sample sizes
+
+We specified this [post hoc check](plans/size.md) after seeing both
+filter results. Run `python -B openbook_size.py` to replay it. To regenerate
+the decisions from a directory that matches the corrected receipt, use
+the fitting environment above and a new output path.
+
+    python -B openbook_size.py --rebuild WORK --masks new.npz
+
+For each of 400 draws, we retained 3,350 training and 358 calibration
+rows from the stem-filtered splits uniformly without replacement.
+The retrievers and both label schemes share each draw. All controllers
+were refitted. We retained all 500 test questions at a quota of 250.
+The table compares the resulting counts with those after removing
+questions sharing test facts. The last column counts draws at or below
+the fact-filtered value. Net is the within-draw Four minus Three count.
+
+| Retriever | Policy | Mean | Central 95% | Fact filter | At or below out of 400 |
+|---|---|---:|---:|---:|---:|
+| bm25 | four | 252.6050 | [245, 259] | 245 | 13 |
+| bm25 | three | 252.9500 | [246, 260.025] | 245 | 7 |
+| bm25 | net | -0.3450 | [-4, 2] | 0 | 280 |
+| dense | four | 262.6525 | [257, 268] | 261 | 132 |
+| dense | three | 262.2525 | [256, 268.025] | 260 | 110 |
+| dense | net | 0.4000 | [-4, 4] | 1 | 292 |
+| hybrid | four | 265.0875 | [259, 271.025] | 258 | 5 |
+| hybrid | three | 264.5825 | [259, 271] | 262 | 110 |
+| hybrid | net | 0.5050 | [-3, 4] | -4 | 3 |
+
+This exercise describes sensitivity to the selected development rows.
+It does not estimate a causal effect of shared facts. Related examples
+may also differ in topic and difficulty. The ranges describe subsets of
+the observed development data and exclude test sampling uncertainty.
+
+The Boolean mask in data/openbook_size.npz has axes draw, retriever
+(BM25, dense, hybrid), scheme (Four, Three) and CSV row. One means
+retrieve. The tie array stores within-file ranks of the tie hashes.
+The SHA-256 of the uncompressed C-order Boolean mask is
+8b657fb22ef4aaac2b3cad7f70bec1a56213d7e58e1db89f324e7cc1e68e7ef0.

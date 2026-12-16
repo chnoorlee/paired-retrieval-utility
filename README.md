@@ -30,6 +30,9 @@ The [OpenBookQA experiment](OPENBOOK.md) refits both controllers with
 three retrievers under two training filters. The [protocol](plans/openbook.md)
 and CPU amendment preceded prediction. We invalidated the first run
 after discovering an overwritten output projection and reran all arms.
+The corrected BM25 policies each scored 254/500. A [post hoc size
+control](plans/size.md) checks whether random deletion of training and
+calibration questions can also shift the number of correct answers.
 
 ## Follow-up analyses
 
@@ -62,7 +65,7 @@ The masked reference assessments were automated and share a model.
 ## Replay
 
 The [data dictionary](DATA.md) describes the CSVs, upstream sources,
-metrics and JSON fields. Use Python 3.10+ and NumPy 1.22+ from this
+metrics and JSON fields. Use Python 3.11+ and NumPy 1.22+ from this
 directory. The reference replay used Python 3.14.3 and NumPy 2.4.4.
 Choose new output paths. Omitting the study option replays all recognized
 CSVs in the data directory.
@@ -71,6 +74,7 @@ CSVs in the data directory.
 python -B -m unittest
 python -B latent.py
 python -B openbook.py
+python -B openbook_size.py
 python -B historical.py --output historical.json
 python -B replay.py --output results.json
 python -B supplement.py candidates
@@ -78,7 +82,7 @@ python -B supplement.py lengths --output lengths.json
 python -B transfer_diagnostics.py --output intervals.json
 ```
 
-The four analysis files contain 15,900 pairs. The following comparisons
+The original four analysis files contain 15,900 pairs. The following comparisons
 use 50% retrieval. The intervals use paired resampling with reranking,
 in percentage points for the four-class policy minus the three-class policy.
 
