@@ -25,6 +25,8 @@ FLAN = {
     "generation_config.json": "f5a1c7e2be8092018d8835128987edf0111637dd98e90599cc80310fef75d95a",
 }
 RANK_SHA = "8243760ea3ae5175331f618768967ac52b9a2c5c2f49b6731537bdc9463d274c"
+# Superseded run with a tied LM head. Its ranks were otherwise valid.
+INVALID_PRED = "d44524bba693ac9ccdecd6cd74cccf2ffbe45ab4697f04cd09ba007b755d6289"
 LETTERS = "ABCD"
 N, DEV, TEST = 5957, 4957, 5457
 PREFIX = "OpenBookQA-V1-Sep2018/Data/"
@@ -244,8 +246,13 @@ def write_csv(path, columns):
         writer.writerows(zip(*columns.values(), strict=True))
 
 
-def fit_all(folder, rows, keys, groups):
+def check_inputs(folder):
     check_ranks(folder)
+    check(digest(folder / "pred.npz") != INVALID_PRED, "invalid first-run projection")
+
+
+def fit_all(folder, rows, keys, groups):
+    check_inputs(folder)
     check(len(keys) == TEST, "training labels")
     x = np.load(folder / "direct.npy", allow_pickle=False).astype(np.float64)
     check(x.shape == (N, 768) and np.isfinite(x).all(), "states")
@@ -272,7 +279,7 @@ def fit_all(folder, rows, keys, groups):
 
 
 def verify_lock(folder, freeze):
-    check_ranks(folder)
+    check_inputs(folder)
     log = json.loads(freeze.read_text(encoding="utf8"))
     for f in ("scores.csv", "ranks.json", "direct.npy", "pred.npz"):
         check(log[f] == digest(folder / f), f"changed {f}")
