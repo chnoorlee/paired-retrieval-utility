@@ -24,6 +24,7 @@ FLAN = {
     "spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
     "generation_config.json": "f5a1c7e2be8092018d8835128987edf0111637dd98e90599cc80310fef75d95a",
 }
+RANK_SHA = "8243760ea3ae5175331f618768967ac52b9a2c5c2f49b6731537bdc9463d274c"
 LETTERS = "ABCD"
 N, DEV, TEST = 5957, 4957, 5457
 PREFIX = "OpenBookQA-V1-Sep2018/Data/"
@@ -33,6 +34,10 @@ ARMS = ("direct", "random", *SYSTEMS)
 def digest(file):
     with file.open("rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def check_ranks(folder):
+    check(digest(folder / "ranks.json") == RANK_SHA, "rank mismatch")
 
 
 def read(folder, stage):
@@ -140,8 +145,9 @@ def load_flan(model_dir, device):
 
 def generate(folder, model_dir, facts, rows, device, batch_size):
     import torch
-    from transformers import AutoTokenizer
+    from transformers import AutoTokenizer, __version__ as transformers_version
 
+    check_ranks(folder)
     torch.manual_seed(20261216)
     torch.set_num_threads(12)
     torch.set_num_interop_threads(1)
@@ -152,7 +158,7 @@ def generate(folder, model_dir, facts, rows, device, batch_size):
     check(net.config.decoder_start_token_id == tok.pad_token_id == 0, "start")
     ranked = json.loads((folder / "ranks.json").read_text(encoding="utf8"))
     cache_key = sha(digest(folder / "ranks.json") + digest(Path(__file__))
-                    + str(torch.__version__) + device + str(batch_size))
+                    + str(torch.__version__) + transformers_version + device + str(batch_size))
     letters = torch.tensor([x[0] for x in ids], device=device)
     x = np.zeros((N, 768), dtype=np.float32)
     outputs = {}
@@ -233,6 +239,7 @@ def write_csv(path, columns):
 
 
 def fit_all(folder, rows, keys, groups):
+    check_ranks(folder)
     check(len(keys) == TEST, "training labels")
     x = np.load(folder / "direct.npy", allow_pickle=False).astype(np.float64)
     check(x.shape == (N, 768) and np.isfinite(x).all(), "states")
@@ -259,6 +266,7 @@ def fit_all(folder, rows, keys, groups):
 
 
 def verify_lock(folder, freeze):
+    check_ranks(folder)
     log = json.loads(freeze.read_text(encoding="utf8"))
     for f in ("scores.csv", "ranks.json", "direct.npy", "pred.npz"):
         check(log[f] == digest(folder / f), f"changed {f}")
